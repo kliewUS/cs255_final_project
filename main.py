@@ -23,7 +23,7 @@ def run_tests():
         print("-" * 50)
         graph = make_road_graph(ROWS, COLS, seed=trial)
         for n in INSTANCES:
-            print(f"TRIAL {trial + 1}: Generating {n} instances.")
+            print(f"TRIAL {trial + 1}: Generating {n} requests.")
             print("-" * 50)
             inst = generate_instance(graph, n, seed=1000*n + trial)
 
@@ -59,7 +59,7 @@ def run_tests():
             else:
                 reference, reference_type = min(c for c, _ in results.values()), "best_known"
 
-            print(f"Trial {trial + 1} completed! Writing trial results.")
+            print(f"Trial {trial + 1} completed for {n} requests! Writing trial results.")
             print("-" * 50)
             # Write each trial as a separate row.
             for name, (cost, run_time) in results.items():
