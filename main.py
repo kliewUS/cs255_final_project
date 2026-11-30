@@ -18,8 +18,12 @@ def run_tests():
 
     for trial in range(TRIALS):
         # Generate a single map graph per trial
+        print(f"Generating Road Graph for trial {trial}.")
+        print("-" * 50)
         graph = make_road_graph(ROWS, COLS, seed=trial)
         for n in INSTANCES:
+            print(f"TRIAL {trial + 1}: Generating {n} instances.")
+            print("-" * 50)
             inst = generate_instance(graph, n, seed=1000*n + trial)
 
             # Record the preprocessing time.
@@ -33,6 +37,9 @@ def run_tests():
                 if max_n is not None and n > max_n:
                     continue
 
+                print(f"Running Trial {trial + 1} for {name} algorithm.")
+                print("-" * 50)
+                
                 # Record the algorithm running time.
                 timer = time.perf_counter()
                 route = algo(dist_mat, n)
@@ -40,7 +47,7 @@ def run_tests():
 
                 # Raise an error if we have found an invalid route.
                 if not is_valid_route(route, n):
-                    raise ValueError(f"{name} invalid route at trial {trial} and {n} instances.")
+                    raise ValueError(f"{name} invalid route at trial {trial + 1} and {n} instances.")
 
                 # Record the total route cost and run_time of the algorithm.
                 results[name] = (route_cost(route, dist_mat), run_time)
@@ -51,6 +58,8 @@ def run_tests():
             else:
                 reference, reference_type = min(c for c, _ in results.values()), "best_known"
 
+            print(f"Trial {trial + 1} for {name} algorithm completed! Writing trial results.")
+            print("-" * 50)
             # Write each trial as a separate row.
             for name, (cost, run_time) in results.items():
                 rows.append({"trial": trial, 
@@ -63,6 +72,7 @@ def run_tests():
                              "gap_reference": reference_type
                              })
 
+    print("Trial evaluation completed! Writing all of the results to the csv file.")
     # Save the all the results into a csv file.
     with open("results.csv", "w", newline="") as file:
         wr = csv.DictWriter(file, fieldnames=rows[0].keys())
