@@ -7,7 +7,8 @@ from route_algos import ALGORITHMS
 from evaluate import route_cost, is_valid_route, optimality_gap
 
 INSTANCES = [5,10,20,50,100,200]
-TRIALS = 10
+# TRIALS = 10
+TRIALS = 5
 ROWS, COLS = 50, 50 # By default, we have 2500 nodes 
 
 """
@@ -39,7 +40,7 @@ def run_tests():
 
                 print(f"Running Trial {trial + 1} for {name} algorithm.")
                 print("-" * 50)
-                
+
                 # Record the algorithm running time.
                 timer = time.perf_counter()
                 route = algo(dist_mat, n)
@@ -58,7 +59,7 @@ def run_tests():
             else:
                 reference, reference_type = min(c for c, _ in results.values()), "best_known"
 
-            print(f"Trial {trial + 1} for {name} algorithm completed! Writing trial results.")
+            print(f"Trial {trial + 1} completed! Writing trial results.")
             print("-" * 50)
             # Write each trial as a separate row.
             for name, (cost, run_time) in results.items():
