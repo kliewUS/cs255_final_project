@@ -3,7 +3,6 @@
 """
 def route_cost(route, D):
     total_cost = 0
-
     for a, b in zip(route, route[1:]):
         total_cost += D[a][b]
 

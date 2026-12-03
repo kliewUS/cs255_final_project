@@ -1,27 +1,49 @@
 
 import csv, time
+from dp import dp_route
 from graph import make_road_graph
+from greedy import greedy_local_search_route, greedy_route
 from instance import generate_instance
 from preprocess import build_dist_mat
-from route_algos import ALGORITHMS
+from baseline import fixed_order_route
 from evaluate import route_cost, is_valid_route, optimality_gap
+import argparse
+from datetime import datetime, timezone
+import os
 
+# Set number of instance sizes to evaluate the algorithms on.
 INSTANCES = [5,10,20,50,100,200]
-# TRIALS = 10
-TRIALS = 5
-ROWS, COLS = 50, 50 # By default, we have 2500 nodes 
+
+# Register all algorithms for the main evaluation program.
+ALGORITHMS = {
+    "fixed_order": (fixed_order_route, None),
+    "greedy": (greedy_route, None),
+    "greedy_local_search": (greedy_local_search_route, None),
+    "dp": (dp_route, 10),
+}
 
 """
     Main function to run the trials for all of our algorithms.
+    To run: python main.py --num_trials <trials> --rows_cols <num_rows_cols>
+    Note that the arguments are optional.
 """
-def run_tests():
+def run_tests(trials, num_rows_cols):
+    if trials < 1:
+        print("Number of trials must be at least 1.")
+        return
+
+    # Row and columns need to be at least 21 x 21 minimum (441 intersections) to cover all instance sizes.
+    if num_rows_cols < 21:
+        print("Number of rows and cols must be at least 21.")
+        return
+
     rows = []
 
-    for trial in range(TRIALS):
+    for trial in range(trials):
         # Generate a single map graph per trial
         print(f"Generating Road Graph for trial {trial}.")
         print("-" * 50)
-        graph = make_road_graph(ROWS, COLS, seed=trial)
+        graph = make_road_graph(num_rows_cols, num_rows_cols, seed=trial)
         for n in INSTANCES:
             print(f"TRIAL {trial + 1}: Generating {n} requests.")
             print("-" * 50)
@@ -74,8 +96,12 @@ def run_tests():
                              })
 
     print("Trial evaluation completed! Writing all of the results to the csv file.")
+    
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    filename = f"results_{timestamp}_{trials}_trials.csv"
+
     # Save the all the results into a csv file.
-    with open("results.csv", "w", newline="") as file:
+    with open(os.path.join("results", filename), "w", newline="") as file:
         wr = csv.DictWriter(file, fieldnames=rows[0].keys())
         wr.writeheader()
         wr.writerows(rows)
@@ -83,4 +109,10 @@ def run_tests():
     return rows
 
 if __name__ == "__main__":
-    run_tests()
+    parser = argparse.ArgumentParser(description="Run the trials through all algorithms. Prints a results.csv at the end.")
+    parser.add_argument('--num_trials', type=int, default=10, help="Number of trials to run.")
+    parser.add_argument('--rows_cols', type=int, default=50, help="Number of rows and cols in the grid.")
+
+    args = parser.parse_args()
+
+    run_tests(args.num_trials, args.rows_cols)
