@@ -42,7 +42,7 @@ From there, you can run the plot_graphs_table.py with the results csv file as th
 | 200      | 401           | 0.3525        | 0.0063       | 0.00088      |
 
 ### Average metrics by algorithm over number of requests (Mean +/- std)
-| Algorithm           | Requests | Mean Cost | Std Cost | Mean Run Time | Std Run Time | Mean Gap | Std Mean Gap |
+| Algorithm           | Requests | Mean Cost | Std Cost | Mean Run Time | Std Run Time | Mean Gap | Std Gap |
 |---------------------|----------|-----------|----------|---------------|--------------|----------|--------------|
 | dp                  | 5        | 246.60    | 34.88    | 4.77e-4       | 3.11e-5      | 0.0      | 0.0          |
 | dp                  | 10       | 356.57    | 27.15    | 5.04e-1       | 1.24e-2      | 0.0      | 0.0          |
