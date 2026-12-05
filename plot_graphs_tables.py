@@ -13,7 +13,7 @@ def save_avg_results(csv_file_path):
     output_dir = os.path.join("results", os.path.splitext(os.path.basename(csv_file_path))[0])
     os.makedirs(output_dir, exist_ok=True)
 
-    metrics = ["cost", "run_time", "optimality_gap"]
+    metrics = ["cost", "run_time", "optimality_gap", "prepration_time"]
     # Group by algorithm and number of instances and aggregates by mean, std, and total trial count.
     avg_df = df.groupby(["algorithm", "n"], as_index=False)[metrics].agg(["mean", "std", "count"])
     print(avg_df)
@@ -22,11 +22,14 @@ def save_avg_results(csv_file_path):
     # Plot setup
     algo_order = ["fixed_order", "dp", "greedy", "greedy_local_search"]
     markers = {"fixed_order": "o", "dp": "D", "greedy": "s", "greedy_local_search": "^"}
-    ylabels = ["Average total distance cost", "Average run time (ms)", "Average optimality gap (%)"]
+    ylabels = ["Average total distance cost", "Average run time (s)", "Average optimality gap (%)"]
 
     filenames = ["avg_cost_vs_n.png", "avg_runtime_vs_n.png", "avg_gap_vs_n.png"]
 
     for idx, metric in enumerate(metrics):
+        if idx > 2:
+            break
+
         fig, ax = plt.subplots(figsize=(7,5))
 
         # Setup line plots for each algorithm.

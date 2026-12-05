@@ -3,7 +3,7 @@
 ## Division of Labor
 - Arshadeep Kamal - Dynamic Programming implementation, state transitions, complexity analysis, and correctness tests.
 - Sathaya Kumaraguru - Greedy algorithm implementation and pair-location local search, and correctness tests.
-- Khai Yuan Liew - Preprocessing (Undirected Weighted Graph, Dijkstra + distance matrix, instance generator), evaluation setup, and fixed-order baseline, and correctness tests. 
+- Khai Yuan Liew - Preprocessing (Undirected Weighted Graph, Dijkstra + distance matrix, instance generator), evaluation setup, fixed-order baseline, and plotting code. 
 
 ## Installing the required dependences
 Python 3.12.16 was used for this project. It's highly recommended to install the dependences in a virtual environment such as `venv` or `conda`. To install the required dependences, run `pip install -r requirements.txt`. You can look at the required dependencies along with their versions in the `requirements.txt` file.
@@ -30,6 +30,16 @@ From there, you can run the plot_graphs_table.py with the results csv file as th
 
 ### Average optimality gap over number of requests
 ![cost_over_instances](/results/results_112926/avg_gap_vs_n.png)
+
+### Average preprocessing time (Mean +/- std)
+| Requests | Runs (2n + 1) | Mean Time (s) | Std Time (s) | Time/run (s) |
+|----------|---------------|-------------|------------|------------|
+| 5        | 11            | 0.0105        | 0.0005       | 0.00095      |
+| 10       | 21            | 0.0176        | 0.0007       | 0.00084      |
+| 20       | 41            | 0.0347        | 0.0006       | 0.00085      |
+| 50       | 101           | 0.0864        | 0.0013       | 0.00086      |
+| 100      | 201           | 0.1767        | 0.0033       | 0.00088      |
+| 200      | 401           | 0.3525        | 0.0063       | 0.00088      |
 
 ### Average metrics by algorithm over number of requests (Mean +/- std)
 | Algorithm           | Requests | Mean Cost | Std Cost | Mean Run Time | Std Run Time | Mean Gap | Std Mean Gap |
