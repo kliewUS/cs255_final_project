@@ -12,9 +12,9 @@ Python 3.12.16 was used for this project. It's highly recommended to install the
 To install the dependencies, run the following: `pip install -r requirements.txt`
 
 ## Evaluation Instructions
-To evaluate the algorithms, run the main function: `python main.py`. By default, it will run through 10 trials for the fixed-order baseline, greedy algorithm, and dynamic programming algorithm (5 and 10 requests only), testing against from 5 requests to 200 requests. A results csv file is outputted, recording down the average total distance cost, execution time, and optimality gap and reference over 10 trials. 
+To evaluate the algorithms, run the main function: `python main.py`. By default, it will generate a 50 x 50 grid and run through 10 trials for the fixed-order baseline, greedy algorithm, and dynamic programming algorithm (5 and 10 requests only), testing against from 5 requests to 200 requests. A results csv file is outputted, recording down the average total distance cost, execution time, and optimality gap and reference over 10 trials. 
 
-Optionally, you can change the number of trials (`--num_trials`) and the number of rows_cols (`--rows_cols`)
+Optionally, you can change the number of trials (1 to 20) (`--num_trials`) and the number of rows_cols (21 to 100) (`--rows_cols`)
 
 From there, you can run the plot_graphs_table.py with the results csv file as the argument to obtain the average +/- standard deviation of the cost, run_time, and optimality gap.
 

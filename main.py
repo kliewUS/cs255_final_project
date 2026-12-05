@@ -28,13 +28,13 @@ ALGORITHMS = {
     Note that the arguments are optional.
 """
 def run_tests(trials, num_rows_cols):
-    if trials < 1:
-        print("Number of trials must be at least 1.")
+    if trials < 1 or trials > 20:
+        print("Number of trials must between 1 and 20.")
         return
 
-    # Row and columns need to be at least 21 x 21 minimum (441 intersections) to cover all instance sizes.
-    if num_rows_cols < 21:
-        print("Number of rows and cols must be at least 21.")
+    # Row and columns need to be between 21 x 21 (441 intersections) and 100 x 100 (10000 intersections).
+    if num_rows_cols < 21 or num_rows_cols > 100:
+        print("Number of rows and cols must between 21 and 100.")
         return
 
     rows = []
