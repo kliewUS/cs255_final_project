@@ -8,9 +8,6 @@
 ## Installing the required dependences
 Python 3.12.16 was used for this project. It's highly recommended to install the dependences in a virtual environment such as `venv` or `conda`. To install the required dependences, run `pip install -r requirements.txt`. You can look at the required dependencies along with their versions in the `requirements.txt` file.
 
-## Setup Instructions
-To install the dependencies, run the following: `pip install -r requirements.txt`
-
 ## Evaluation Instructions
 To evaluate the algorithms, run the main function: `python main.py`. By default, it will generate a 50 x 50 grid and run through 10 trials for the fixed-order baseline, greedy algorithm, and dynamic programming algorithm (5 and 10 requests only), testing against from 5 requests to 200 requests. A results csv file is outputted, recording down the average total distance cost, execution time, and optimality gap and reference over 10 trials. 
 
